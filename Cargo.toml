@@ -1,0 +1,40 @@
+[package]
+name = "k8s-orchestrator"
+version = "0.1.0"
+edition = "2021"
+authors = ["Yuri Krupnik <krupnik.yuri@gmail.com>"]
+description = "Unified Kubernetes orchestrator for local and cloud clusters"
+license = "MIT"
+
+[[bin]]
+name = "k8so"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { version = "1.42", features = ["full"] }
+clap = { version = "4.5", features = ["derive", "env"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml = "0.9"
+toml = "0.8"
+anyhow = "1.0"
+thiserror = "2.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+chrono = { version = "0.4", features = ["serde"] }
+
+kube = { version = "0.97", features = ["runtime", "derive", "client"] }
+k8s-openapi = { version = "0.23", features = ["v1_31"] }
+kube-runtime = "0.97"
+
+tabled = "0.17"
+colored = "3.0"
+
+[dev-dependencies]
+tempfile = "3.14"
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
+panic = "abort"
